@@ -1,0 +1,1162 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: "Arial", sans-serif;
+  background-color: #ffffff;
+  color: #333;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.school-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background-color: #f1f1f1;
+}
+
+.school-image img {
+  max-width: 90%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+header {
+  background-color: #7c814b;
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+}
+.nav-list li {
+  margin: 0 15px;
+}
+
+.nav-list li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.5rem;
+  padding: 1rem;
+}
+
+.menu-icon {
+  font-size: 30px;
+  color: #ffffff;
+  cursor: pointer;
+  display: none;
+}
+
+.nav-list li a:hover,
+.nav-list li a.active {
+  background-color: #555;
+  border-radius: 10px;
+}
+
+/* რესპონსიული დიზაინი მენიუსთვის */
+@media (max-width: 768px) {
+  .menu-icon {
+    display: block;
+  }
+
+  .nav-list {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background-color: #7c814b;
+    flex-direction: column;
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .nav-list.active {
+    max-height: 400px;
+  }
+
+  .nav-list li {
+    margin: 0;
+    border-bottom: 1px solid #666;
+  }
+
+  .nav-list li a {
+    display: block;
+    padding: 15px 20px;
+    margin: 0;
+  }
+
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+  }
+}
+
+.hero {
+  background: linear-gradient(135deg, #333 0%, #555 100%);
+  color: #fff;
+  padding: 120px 40px;
+  text-align: center;
+  flex-grow: 1;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  margin-bottom: 20px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  line-height: 1.8;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  color: #e0e0e0;
+  margin-top: 20px;
+}
+
+.about p {
+  font-size: 1.2rem;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+body > *:not(footer) {
+  flex-grow: 1;
+}
+
+footer {
+  background: #333;
+  color: #fff;
+  text-align: center;
+  width: 100%;
+  margin-top: auto;
+}
+
+.content h2,
+.contact h1 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.content,
+.contact {
+  padding: 40px 20px;
+  text-align: center;
+  flex-grow: 1;
+}
+
+.contact form {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.contact form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.contact form input,
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+
+.contact form button {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background-color: #333333;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.contact form button:hover {
+  background-color: #555;
+}
+
+/* შოურუმის სტილი */
+.showroom {
+  padding: 60px 20px;
+  background-color: #ffffff;
+  flex-grow: 1;
+}
+
+.showroom h1 {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 50px;
+  color: #7a7a7a;
+}
+
+.cars-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.car-card {
+  background-color: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.car-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.car-image {
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  background-color: #e0e0e0;
+}
+
+.car-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.car-card:hover .car-image img {
+  transform: scale(1.05);
+}
+
+.car-info {
+  padding: 25px;
+}
+
+.car-info h2 {
+  font-size: 1.8rem;
+  color: #7c814b;
+  margin-bottom: 10px;
+}
+
+.car-model {
+  font-size: 1.1rem;
+  color: #ff0000;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.car-description {
+  font-size: 1rem;
+  color: #585757;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.car-price {
+  font-size: 1.3rem;
+  color: #0d9700;
+  font-weight: bold;
+  text-align: center;
+  padding-top: 15px;
+  border-top: 2px solid #ff0000;
+}
+
+@media (max-width: 768px) {
+  .cars-container {
+    grid-template-columns: 1fr;
+  }
+
+  .showroom h1 {
+    font-size: 2rem;
+  }
+}
+
+/* მანქანის სტატიის სტილი  */
+.blog {
+  padding: 60px 20px;
+  background-color: #f5f5f5;
+  flex-grow: 1;
+}
+
+.blog h1 {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 50px;
+  color: #333;
+}
+
+.articles-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.article-card {
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.article-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.article-image {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background-color: #000000;
+}
+
+.article-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.article-card:hover .article-image img {
+  transform: scale(1.05);
+}
+
+.article-content {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.article-date {
+  font-size: 0.85rem;
+  color: #999;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.article-card h2 {
+  font-size: 1.5rem;
+  color: #7c814b;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.article-excerpt {
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  flex-grow: 1;
+}
+
+.read-more {
+  color: #7c814b;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+  align-self: flex-start;
+}
+
+.read-more:hover {
+  color: #ff0000;
+}
+
+/* რესპონსიური დიზაინი ბლოგისთვის */
+@media (max-width: 768px) {
+  .articles-container {
+    grid-template-columns: 1fr;
+  }
+
+  .blog h1 {
+    font-size: 2rem;
+  }
+
+  .article-card h2 {
+    font-size: 1.3rem;
+  }
+}
+
+/* შავი ლინკის სტილი */
+.back-link {
+  display: inline-block;
+  margin: 20px 40px;
+  padding: 12px 25px;
+  background-color: #7c814b;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.back-link:hover {
+  background-color: #555;
+  transform: translateX(-5px);
+}
+
+/* ყიდვის სტილი */
+.purchase {
+  padding: 60px 20px;
+  background-color: #f5f5f5;
+  flex-grow: 1;
+}
+
+.purchase h1 {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 40px;
+  color: #333;
+}
+
+.purchase-container {
+  max-width: 600px;
+  margin: 0 auto 40px;
+  background-color: #fff;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.purchase-info {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.purchase-info h2 {
+  font-size: 1.8rem;
+  color: #15f800;
+  margin-bottom: 10px;
+}
+
+.purchase-info p {
+  color: #666;
+  font-size: 1rem;
+}
+
+.purchase-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.purchase-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #333;
+  font-size: 1rem;
+}
+
+.purchase-form input,
+.purchase-form select,
+.purchase-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-family: "Arial", sans-serif;
+  transition: border-color 0.3s ease;
+}
+
+.purchase-form input:focus,
+.purchase-form select:focus,
+.purchase-form textarea:focus {
+  outline: none;
+  border-color: #7c814b;
+  box-shadow: 0 0 5px rgba(124, 129, 75, 0.3);
+}
+
+.purchase-form select {
+  cursor: pointer;
+}
+
+.purchase-form textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.submit-btn {
+  padding: 15px 30px;
+  background-color: #0d9700;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin-top: 10px;
+}
+
+.submit-btn:hover {
+  background-color: #0a7500;
+  transform: translateY(-2px);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+/* რესპონსიური დიზაინი ყიდვის არეა */
+@media (max-width: 768px) {
+  .purchase-container {
+    padding: 25px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .purchase h1 {
+    font-size: 2rem;
+  }
+}
+
+/* სტატია */
+.article-detail {
+  padding: 60px 20px;
+  background-color: #ffffff;
+  flex-grow: 1;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.article-header {
+  margin-bottom: 40px;
+  border-bottom: 3px solid #7c814b;
+  padding-bottom: 20px;
+}
+
+.article-detail h1 {
+  font-size: 2.5rem;
+  color: #333;
+  margin-bottom: 15px;
+  line-height: 1.3;
+}
+
+.article-meta {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.article-date {
+  color: #999;
+  font-size: 0.95rem;
+  font-weight: bold;
+}
+
+.article-category {
+  display: inline-block;
+  background-color: #7c814b;
+  color: #fff;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+.article-image {
+  width: 100%;
+  margin-bottom: 40px;
+  max-height: 400px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.article-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.article-body {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #555;
+}
+
+.article-body p {
+  margin-bottom: 20px;
+  text-align: justify;
+}
+
+.article-body h2 {
+  font-size: 1.8rem;
+  color: #7c814b;
+  margin-top: 35px;
+  margin-bottom: 15px;
+}
+
+.article-list {
+  list-style: none;
+  margin: 20px 0 20px 0;
+  padding: 0;
+}
+
+.article-list li {
+  padding: 10px 0 10px 30px;
+  position: relative;
+  color: #555;
+  line-height: 1.6;
+}
+
+.article-list li:before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #0d9700;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.article-footer {
+  margin-top: 50px;
+  padding-top: 30px;
+  border-top: 2px solid #f0f0f0;
+}
+
+/* Responsive Design for Article */
+@media (max-width: 768px) {
+  .article-detail {
+    padding: 30px 15px;
+  }
+
+  .article-detail h1 {
+    font-size: 1.8rem;
+  }
+
+  .article-body h2 {
+    font-size: 1.5rem;
+  }
+
+  .article-body {
+    font-size: 1rem;
+  }
+
+  .article-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+/* სერვისი */
+.services-section {
+  padding: 60px 20px;
+  background-color: #f9f9f9;
+  flex-grow: 1;
+}
+
+.services-section h2 {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 50px;
+  color: #333;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.service-card {
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-top: 5px solid #7c814b;
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.service-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.service-card h3 {
+  font-size: 1.5rem;
+  color: #7c814b;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.service-card p {
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.service-features {
+  list-style: none;
+  padding: 0;
+}
+
+.service-features li {
+  padding: 8px 0;
+  color: #555;
+  font-size: 0.95rem;
+  border-bottom: 1px solid #eee;
+  padding-left: 25px;
+  position: relative;
+}
+
+.service-features li:before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: #7c814b;
+  font-weight: bold;
+}
+
+.service-features li:last-child {
+  border-bottom: none;
+}
+
+/* Why Choose Us Section */
+.why-choose-us {
+  padding: 60px 20px;
+  background-color: #7c814b;
+  color: #fff;
+  flex-grow: 1;
+}
+
+.why-choose-us h2 {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 50px;
+  color: #fff;
+}
+
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.reason-card {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.reason-card:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-5px);
+}
+
+.reason-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+  color: #fff;
+}
+
+.reason-card p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Responsive Design for Services */
+@media (max-width: 768px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reasons-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .services-section h2,
+  .why-choose-us h2 {
+    font-size: 2rem;
+  }
+
+  .service-card {
+    padding: 20px;
+  }
+
+  .service-icon {
+    font-size: 2.5rem;
+  }
+
+  .service-card h3 {
+    font-size: 1.3rem;
+  }
+}
+
+/* გალერიის კოდი */
+.gallery-section {
+  padding: 60px 20px;
+  background-color: #f5f5f5;
+  flex-grow: 1;
+}
+
+.gallery-section h1 {
+  font-size: 2.8rem;
+  text-align: center;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.gallery-subtitle {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 40px;
+}
+
+.gallery-filter {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 10px 25px;
+  background-color: #fff;
+  color: #7c814b;
+  border: 2px solid #7c814b;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+  background-color: #7c814b;
+  color: #fff;
+}
+
+.filter-btn.active {
+  background-color: #7c814b;
+  color: #fff;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.gallery-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.gallery-image {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  background-color: #e0e0e0;
+}
+
+.gallery-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover .gallery-image img {
+  transform: scale(1.1);
+}
+
+.gallery-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(124, 129, 75, 0.9) 0%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+.gallery-overlay h3 {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.gallery-overlay p {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Gallery Item Animation */
+.gallery-item.show {
+  animation: fadeInScale 0.3s ease forwards;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Responsive Design for Gallery */
+@media (max-width: 768px) {
+  .gallery-section {
+    padding: 40px 15px;
+  }
+
+  .gallery-section h1 {
+    font-size: 2rem;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+  }
+
+  .filter-btn {
+    padding: 8px 18px;
+    font-size: 0.9rem;
+  }
+
+  .gallery-image {
+    height: 200px;
+  }
+
+  .gallery-overlay h3 {
+    font-size: 1.2rem;
+  }
+}
+
+/* ნაწილები */
+.parts-section {
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+  flex-grow: 1;
+}
+
+.parts-section h1 {
+  font-size: 2.8rem;
+  text-align: center;
+  margin-bottom: 15px;
+  color: #7c814b;
+  font-weight: bold;
+}
+
+.parts-subtitle {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 50px;
+}
+
+.parts-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 30px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.part-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.part-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(124, 129, 75, 0.25);
+}
+
+.part-header {
+  background: linear-gradient(135deg, #7c814b 0%, #6a6f3f 100%);
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
+
+.part-header h2 {
+  font-size: 1.8rem;
+  margin: 0;
+  font-weight: bold;
+}
+
+.part-content {
+  padding: 25px;
+  color: #333;
+}
+
+.part-content p {
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 15px;
+}
+
+.part-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0;
+}
+
+.part-content li {
+  padding: 8px 0;
+  padding-left: 25px;
+  position: relative;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.part-content li:before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #7c814b;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.price-info {
+  background-color: #f9f9f9;
+  padding: 15px;
+  border-left: 4px solid #7c814b;
+  margin-top: 20px;
+  font-weight: bold;
+  color: #2c2c2c;
+  font-size: 1.05rem;
+}
+
+/* რესპონსივ დიზაინი ნაწილებისთვის */
+@media (max-width: 768px) {
+  .parts-section {
+    padding: 40px 15px;
+  }
+
+  .parts-section h1 {
+    font-size: 2rem;
+  }
+
+  .parts-subtitle {
+    font-size: 1rem;
+    margin-bottom: 30px;
+  }
+
+  .parts-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .part-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .part-content {
+    padding: 20px;
+  }
+}

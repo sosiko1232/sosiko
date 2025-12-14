@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>სოსიკო მოტორსი -- ყიდვა</title>
+    <link rel="stylesheet" href="../../css/looking.css">
+</head>
+<body>
+
+
+        <header>
+            <nav> 
+                <div class="menu-icon" id="toggleMenu">&#9776</div>
+                <ul id="nav-list" class="nav-list">
+                    <li><a href ="../../index.html"><i>მთავარი</i></a></li>
+                    <li><a href ="../../services.html"><i>სერვისები</i></a> </li>
+                    <li><a href ="../../Nawilebi.HTML"><i>ნაწილები</i></a> </li>
+                    <li><a href ="../../showroom.html"><i>შოურუმი</i></a> </li>
+                    <li><a href ="../../vloge.html"><i>ვლოგი</i></a> </li>
+                    <li><a href ="../../contact.html"><i>დახმარება</i></a> </li>
+                    
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section class="purchase">
+                <h1>ნაწილის ყიდვა</h1>
+                <div class="purchase-container">
+                    <div class="purchase-info">
+                        <h2>ონლაინ გადახდის ფორმა</h2>
+                        <p>თქვენი ნაწილის ყიდვის დასაკმაყოფილებლად შეავსეთ ფორმა</p>
+                    </div>
+                    
+                    <form class="purchase-form">
+                        <div class="form-group">
+                            <label for="name">სახელი:</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">მეილი:</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">ტელეფონი:</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="carmodel">ნაწილი:</label>
+                            <select id="carmodel" name="carmodel" required>
+                                <option value="">აირჩიეთ მოდელი</option>
+                                <option value="ამორტიზატორი">ამორტიზატორი</option>
+                                <option value="ტურბო">ტურბო</option>
+                                <option value="სუპერჩარჯერი">სუპერჩარჯერი</option>
+                                <option value="ამორტიზატორი">ძრავა</option>
+                                <option value="ტურბო">ალეტრნატორი</option>
+                                <option value="სუპერჩარჯერი">სტარტერი</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cardinfo">ბარათის მონაცემები:</label>
+                            <input type="text" id="cardinfo" name="cardinfo" placeholder="1234 5678 9012 3456" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiry">ვადა (MM/YY):</label>
+                                <input type="text" id="expiry" name="expiry" placeholder="MM/YY" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV:</label>
+                                <input type="text" id="cvv" name="cvv" placeholder="123" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="amount">თანხა ($):</label>
+                            <input type="number" id="amount" name="amount" placeholder="0.00" min="0" step="0.01" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">კომენტარი (სურვილისამებრ):</label>
+                            <textarea name="message" id="message" placeholder="თქვენი კომენტარი..."></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn">გადახდის დასრულება</button>
+                    </form>
+                </div>
+                <a href="../../Nawilebi.HTML" class="back-link">← უკან ნაწილებში</a>
+            </section>
+        </main>
+        <footer>
+            <p>&copy; 2025 სოსიკო მოტორსი. ყველა უფლება დაცულია.</p>
+        </footer>
+     <script>
+           
+            const toggleMenu = document.getElementById('toggleMenu');
+            const navList = document.getElementById('nav-list');
+
+            toggleMenu.addEventListener('click', function() {
+                navList.classList.toggle('active');
+            });
+
+           
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    navList.classList.remove('active');
+                }
+            });
+        </script>

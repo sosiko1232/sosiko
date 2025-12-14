@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>სოსიკო მოტორსი</title>
+    <link rel="stylesheet" href="css/looking.css">
+</head>
+<body>
+
+
+        <header>
+            <nav> 
+                <div class="menu-icon" id="toggleMenu">&#9776</div>
+                <ul id="nav-list" class="nav-list">
+                    <li><a href ="index.html"><i>მთავარი</i></a></li>
+                    <li><a href ="services.html"><i>სერვისები</i></a> </li>
+                    <li><a href ="Nawilebi.HTML"><i>ნაწილები</i></a> </li>
+                    <li><a href ="showroom.html"><i>შოოურუმი</i></a> </li>
+                    <li><a href ="vloge.html"><i>ვლოგი</i></a> </li>
+                    <li><a href ="galeria.HTML"><i>გალერია</i></a> </li>
+                    <li><a href ="contact.html"><i>დახმარება</i></a> </li>
+                    
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero">
+                <h1><i>მოგესალმებით სოსიკო მოტორსის საიტზე</i></h1>
+                <p>ჩვენ ვართ საიმედო პარტნიორი ყველა თქვენი მანქანის საჭიროებისთვის. ორიგინალური ნაწილები, პროფესიონალური სერვისი და მაღალი ხარისხი - ეს არის ჩვენი დევიზი.</p>
+                <p class="hero-subtitle">ვიზიტი გაუწიეთ ჩვენს შოურუმს, აირჩიეთ ახალი მანქანა და შეუკეთეთ. ჩვენი გამოცდილი თიმი ყოველთვის მზადაა დაგეხმაროთ!</p>
+            </section>
+
+            <section class="school-image">
+                <img src="image/სოსიკო - Copy.png" alt="სოსიკო მოტორსი">
+            </section>
+        </main>
+        <footer>
+            <p>&copy; 2025 სოსიკო მოტორსი. ყველა უფლება დაცულია.</p>
+        </footer>
+        
+     <script>
+           
+            const toggleMenu = document.getElementById('toggleMenu');
+            const navList = document.getElementById('nav-list');
+
+            toggleMenu.addEventListener('click', function() {
+                navList.classList.toggle('active');
+            });
+
+           
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    navList.classList.remove('active');
+                }
+            });
+        </script>
+
+
+
+  
+</body>
+</html>

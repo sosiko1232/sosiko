@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>სოსიკო მოტორსი -- საპორტი</title>
+    <link rel="stylesheet" href="css/looking.css">
+</head>
+<body>
+
+
+        <header>
+            <nav> 
+                <div class="menu-icon" id="toggleMenu">&#9776</div>
+                <ul id="nav-list" class="nav-list">
+                    <li><a href ="index.html"><i>მთავარი</i></a></li>
+                    <li><a href ="services.html"><i>სერვისები</i></a> </li>
+                    <li><a href ="Nawilebi.HTML"><i>ნაწილები</i></a> </li>
+                    <li><a href ="showroom.html"><i>შოოურუმი</i></a> </li>
+                    <li><a href ="vloge.html"><i>ვლოგი</i></a> </li>
+                    <li><a href ="galeria.HTML"><i>გალერია</i></a> </li>
+                    <li><a href ="contact.html"><i>დახმარება</i></a> </li>
+                    
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section class="contact">
+                <h1><i>საპორტთან კონტაქტი</i></h1>
+                <form>
+                    <label for="name">სახელი:</label>
+                    <input type="text" id="name" name="name">
+
+                    <label for="email">მეილი:</label>
+                    <input type="email" id="email" name="email">
+
+                    <lable for="Message">შეტყობინება:</lable>
+                    <textarea name="message" id="message" required></textarea>
+
+                    <button type="submit"><i>გააგზავნეთ შეტყობინება</i></button>
+                </form>
+                
+            </section>
+        </main>
+        <footer>
+            <p>&copy; 2025 სოსიკო მოტორსი. ყველა უფლება დაცულია.</p>
+        </footer>
+
+        <script>
+           
+            const toggleMenu = document.getElementById('toggleMenu');
+            const navList = document.getElementById('nav-list');
+
+            toggleMenu.addEventListener('click', function() {
+                navList.classList.toggle('active');
+            });
+
+           
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    navList.classList.remove('active');
+                }
+            });
+        </script>
+

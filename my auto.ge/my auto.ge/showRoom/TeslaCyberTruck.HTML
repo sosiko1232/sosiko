@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>სოსიკო მოტორსი</title>
+    <link rel="stylesheet" href="../css/looking.css">
+</head>
+<body>
+
+
+        <header>
+            <nav> 
+                <div class="menu-icon" id="toggleMenu">&#9776</div>
+                <ul id="nav-list" class="nav-list">
+                    <li><a href ="../index.html"><i>მთავარი</i></a></li>
+                    <li><a href ="../services.html"><i>სერვისები</i></a> </li>
+                    <li><a href ="../showroom.html"><i>შოოურუმი</i></a> </li>
+                    <li><a href ="../vloge.html"><i>ვლოგი</i></a> </li>
+                    <li><a href ="../contact.html"><i>დახმარება</i></a> </li>
+                    
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section class="showroom">
+                <h1>ჩვენი ავტომობილი</h1>
+                <div class="cars-container">
+                    
+                    <div class="car-card">
+                        <div class="car-image">
+                            <img src="../image/2025-tesla-cybertruck-3-672e75cce7814.avif"alt=Car 1>
+                        </div>
+                        <div class="car-info">
+                            <h2>ავტომობილი 5</h2>
+                            <p class="car-model">Tesla CyberTruck</p>
+                            <p class="car-description">Tesla CyberTruck არის სრულად ელექტრო სედანი, 100 kWh ბატარეით, ~1020 Nm ტორკით, აჩქარება 0–100 კმ/სთ ≈ 2.5–2.8 წამი და მაქსიმალური სიჩქარე ~250 კმ/სთ, რაც მას მაღალსპორტულ ელექტრომობილად აქცევს.</p>
+                            <p class="car-price">ფასი: $150,000</p>
+                            <br>
+                            <a href ="../showRoom/yidva/yidva.html" class="read-more"> შეძენა →</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <a href="../showroom.html" class="back-link">← უკან შოურუმში</a>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 სოსიკო მოტორსი. ყველა უფლება დაცულია.</p>
+        </footer>
+       <script>
+           
+            const toggleMenu = document.getElementById('toggleMenu');
+            const navList = document.getElementById('nav-list');
+
+            toggleMenu.addEventListener('click', function() {
+                navList.classList.toggle('active');
+            });
+
+           
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    navList.classList.remove('active');
+                }
+            });
+        </script>
+</body>
+</html>
