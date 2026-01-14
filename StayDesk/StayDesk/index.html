@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StayDesk</title>
+    <link rel="stylesheet" href="css/looking.css">
+    <link rel="icon" type="image/png" href="images/ChatGPT Image Jan 14, 2026, 06_25_00 PM.png"/>
+</head>
+<body>
+
+
+        <header>
+            <nav>
+      <a href="index.html" class="logo-link"><img src="images/ChatGPT Image Jan 14, 2026, 06_25_00 PM.png" alt="StayDesk" class="logo"></a>
+      <div class="menu-icon" id="toggleMenu">&#9776</div>
+      <ul id="nav-list" class="nav-list">
+        <li><a href="index.html">მთავარი</a></li>
+        <li><a href="vloge.html">ვლოგი</a></li>
+        <li><a href="galeria.HTML">გალერია</a></li>
+        <li><a href="room.html">ოთახები</a></li>
+        <li><a href="reservation.html">რეზერვაცია</a></li>
+        <li><a href="contact.html">დახმარება</a></li>
+        <li><a href="about.html" class="active">ჩვენ შესახებ</a></li>
+      </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero" aria-label="მთავარი ბანერი">
+                <div class="hero-inner">
+                    <h1>მოგესალმებით <span class="brand">StayDesk</span></h1>
+                    <p class="lead">აღმოაჩინეთ საუკეთესო სასტუმროები — სწრაფი დაჯავშნა და სპეციალური შეთავაზებები თქვენთვის.</p>
+                    <div class="hero-actions">
+                        <a href="reservation.html" class="hero-cta">დაჯავშნე ახლა</a>
+                        <a href="galeria.HTML" class="hero-cta secondary">გალერეა</a>
+                    </div>
+                    <form class="hero-search" action="reservation.html" method="get" aria-label="ძებნა">
+                        <input type="date" name="checkin" aria-label="შესვლა" required>
+                        <input type="date" name="checkout" aria-label="გასვლა" required>
+                        <select name="guests" aria-label="სტუმრები">
+                            <option value="1">1 სტუმარი</option>
+                            <option value="2">2 სტუმარი</option>
+                            <option value="3">3 სტუმარი</option>
+                            <option value="4">4+ სტუმარი</option>
+                        </select>
+                        <button type="submit">ძიება</button>
+                    </form>
+                </div>
+            </section> 
+
+            <section class="school-image">
+                <a href="about.html" title="StayDesk-ის შესახებ"><img src="images/ChatGPT Image Jan 14, 2026, 06_25_00 PM.png" alt="StayDesk" class="hero-image"></a>
+            </section>
+
+            <!-- Download widget: change href of #download-link to your download URL -->
+            <div class="download-widget" role="complementary" aria-label="ჩამოტვირთვა">
+                <a id="download-link" href="https://preview.builtwithrocket.new/luxurystay-ei7x067" class="download-btn">
+                    <span class="download-icon">⬇️</span>
+                    <span class="download-text">აპლიკაციის ჩამოტვირთვა</span>
+                </a>
+                <p class="download-note">StayDesk აპლიკაციის ჩამოტვირთვა</p>
+            </div>
+        </main>
+        <footer>
+            <p>&copy; 2026 StayDesk. ყველა უფლება დაცულია.</p>
+        </footer>
+        
+     <script>
+           
+            const toggleMenu = document.getElementById('toggleMenu');
+            const navList = document.getElementById('nav-list');
+
+            toggleMenu.addEventListener('click', function() {
+                navList.classList.toggle('active');
+            });
+
+           
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    navList.classList.remove('active');
+                }
+            });
+        </script>
+
+
+
+  
+</body>
+</html>

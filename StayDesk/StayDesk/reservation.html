@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>რეზერვაცია - StayDesk</title>
+    <link rel="stylesheet" href="css/looking.css">
+    <link rel="icon" type="image/png" href="images/ChatGPT Image Jan 14, 2026, 06_25_00 PM.png"/>
+</head>
+<body>
+    <header>
+        <nav>
+      <a href="index.html" class="logo-link"><img src="images/ChatGPT Image Jan 14, 2026, 06_25_00 PM.png" alt="StayDesk" class="logo"></a>
+      <div class="menu-icon" id="toggleMenu">&#9776</div>
+      <ul id="nav-list" class="nav-list">
+        <li><a href="index.html">მთავარი</a></li>
+        <li><a href="vloge.html">ვლოგი</a></li>
+        <li><a href="galeria.HTML">გალერია</a></li>
+        <li><a href="room.html">ოთახები</a></li>
+        <li><a href="reservation.html">რეზერვაცია</a></li>
+        <li><a href="contact.html">დახმარება</a></li>
+        <li><a href="about.html" class="active">ჩვენ შესახებ</a></li>
+      </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="reservation-section" style="padding:40px 20px; max-width:700px; margin:0 auto;">
+            <h1>რეზერვაცია</h1>
+            <p>აირჩიეთ ოთახის ტიპი და შევსებით ფორმა — ჩვენ დაგიკავშირდებით დასადასტურებლად.</p>
+
+            <form id="reservation-form" class="reservation-form" style="display:flex;flex-direction:column;gap:12px;margin-top:20px;">
+                <label>სახელი<input type="text" name="name" required></label>
+                <label>ელ. ფოსტა<input type="email" name="email" required></label>
+                <label>ტელეფონი<input type="tel" name="phone"></label>
+                <div style="display:flex;gap:10px;">
+                    <label style="flex:1">ჩამოსვლა<input type="date" name="checkin" required></label>
+                    <label style="flex:1">გამოსვლა<input type="date" name="checkout" required></label>
+                </div>
+                <label>ოთახის ტიპი
+                    <select name="room" id="room-select" required>
+                        <option value="">აირჩიეთ ოთახი</option>
+                        <option value="Cristal">Cristal</option>
+                        <option value="ORB">ORB</option>
+                        <option value="Ambasadori">Ambasadori</option>
+                        <option value="Paragraph">Paragraph</option>
+                        <option value="Reddison">Reddison</option>
+                    </select>
+                </label>
+                <label id="size-label">ზომა
+                    <select name="size" id="size-select" required disabled>
+                        <option value="">აირჩიეთ ზომა</option>
+                        <option value="პატარა">პატარა</option>
+                        <option value="სტანდარტი">სტანდარტი</option>
+                        <option value="დიდი">დიდი</option>
+                        <option value="დელუქსი">დელუქსი</option>
+                    </select>
+                </label>
+
+                <label>სტუმრები <input type="number" id="guests-input" name="guests" min="1" max="10" value="1"></label>
+
+                <label>ღამეები <input type="number" id="nights-input" name="nights" min="1" value="1" step="1" style="width:80px;margin-left:8px;"></label>
+
+                <div id="price-display" style="padding:12px;background:var(--muted);border:1px solid rgba(43,111,184,0.08);border-radius:6px;color:var(--dark);margin-top:6px;">
+                    <div>ფასი (1 ღამეზე): <strong id="price-per-night">—</strong> ₾</div>
+                    <div style="margin-top:6px;">ჯამი (<span id="nights-count">1</span> ღამე): <strong id="total-price">—</strong> ₾</div>
+                </div>
+
+                <button type="submit" style="padding:12px 18px;background:var(--primary);color:var(--neutral);border:none;border-radius:8px;cursor:pointer;">დაადასტურე</button>
+
+                <div id="reservation-message" style="display:none;padding:12px;background:var(--muted);border:1px solid var(--primary);border-radius:6px;color:var(--success);"></div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 StayDesk. ყველა უფლება დაცულია.</p>
+    </footer>
+
+    <script>
+        // Enhanced client-side validation and size selection based on guests
+        const reservationForm = document.getElementById('reservation-form');
+        const roomSelect = document.getElementById('room-select');
+        const sizeSelect = document.getElementById('size-select');
+        const guestsInput = document.getElementById('guests-input');
+        const message = document.getElementById('reservation-message');
+
+
+        // capacity map: max guests per size
+        const capacityMap = {
+            'პატარა': 2,
+            'სტანდარტი': 3,
+            'დიდი': 6,
+            'დელუქსი': 10
+        };
+
+        function updateSizeOptions() {
+            const guests = Math.max(1, Math.min(10, parseInt(guestsInput.value || '1', 10)));
+
+            // enable/disable size options based on capacity
+            Array.from(sizeSelect.options).forEach(opt => {
+                if (!opt.value) { opt.disabled = false; return; }
+                const cap = capacityMap[opt.value] || 10;
+                opt.disabled = cap < guests;
+            });
+
+            // if selected option is not suitable, pick the smallest valid size
+            const selectedOpt = sizeSelect.options[sizeSelect.selectedIndex];
+            if (selectedOpt && selectedOpt.disabled) {
+                const firstValid = Array.from(sizeSelect.options).find(o => o.value && !o.disabled);
+                sizeSelect.value = firstValid ? firstValid.value : '';
+            }
+
+            // disable sizeSelect until a room is chosen or if no available sizes
+            const available = Array.from(sizeSelect.options).filter(o => o.value && !o.disabled).map(o => o.value);
+            if (available.length === 0) {
+                sizeSelect.disabled = true;
+            } else {
+                sizeSelect.disabled = !roomSelect.value;
+                // auto-select first available size so price shows immediately
+                if (roomSelect.value && !sizeSelect.value) {
+                    sizeSelect.value = Array.from(sizeSelect.options).find(o => o.value && !o.disabled).value;
+                }
+            }
+            updatePrice();
+        }
+
+        // initial state
+        if (sizeSelect) sizeSelect.disabled = true;
+
+        // price map (per night)
+        const priceMap = {
+            'პატარა': 80,
+            'სტანდარტი': 110,
+            'დიდი': 140,
+            'დელუქსი': 195
+        };
+
+        const pricePerNightEl = document.getElementById('price-per-night');
+        const totalPriceEl = document.getElementById('total-price');
+        const nightsInput = document.getElementById('nights-input');
+        const nightsCountEl = document.getElementById('nights-count');
+        const checkinInput = document.querySelector('input[name="checkin"]');
+        const checkoutInput = document.querySelector('input[name="checkout"]');
+
+        function computeNights() {
+            const inDate = new Date(checkinInput.value);
+            const outDate = new Date(checkoutInput.value);
+            if (!checkinInput.value || !checkoutInput.value || isNaN(inDate) || isNaN(outDate)) {
+                return 1;
+            }
+            const diff = Math.ceil((outDate - inDate) / (1000 * 60 * 60 * 24));
+            return diff > 0 ? diff : 1;
+        }
+
+        let manualNights = false;
+
+        nightsInput.addEventListener('input', function() {
+            let v = parseInt(this.value || '1', 10);
+            if (isNaN(v) || v < 1) v = 1;
+            this.value = v;
+            manualNights = true;
+            nightsCountEl.textContent = v;
+            updatePrice();
+        });
+
+        nightsInput.addEventListener('focus', function(){ manualNights = true; });
+
+        checkinInput.addEventListener('change', function(){ manualNights = false; updatePrice();});
+        checkoutInput.addEventListener('change', function(){ manualNights = false; updatePrice();});
+
+        function updatePrice() {
+            const size = sizeSelect.value;
+            const price = priceMap[size] || 0;
+            const nights = manualNights ? Math.max(1, parseInt(nightsInput.value || '1', 10)) : computeNights();
+            if (!manualNights && nightsInput) nightsInput.value = nights;
+            if (nightsCountEl) nightsCountEl.textContent = nights;
+            if (pricePerNightEl) pricePerNightEl.textContent = price ? price : '—';
+            if (totalPriceEl) totalPriceEl.textContent = price ? (price * nights) : '—';
+        }
+
+        // initialize price display
+        updatePrice();
+
+        roomSelect.addEventListener('change', function() {
+            if (!this.value) {
+                sizeSelect.disabled = true;
+                sizeSelect.value = '';
+            } else {
+                updateSizeOptions();
+            }
+            updatePrice();
+        });
+
+        guestsInput.addEventListener('input', function() {
+            // clamp guests between 1 and 10
+            let v = parseInt(this.value || '1', 10);
+            if (isNaN(v) || v < 1) v = 1;
+            if (v > 10) v = 10;
+            this.value = v;
+            updateSizeOptions();
+        });
+
+        // update price when user picks a size
+        sizeSelect.addEventListener('change', updatePrice);
+
+        reservationForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const form = e.target;
+            const data = new FormData(form);
+            const name = data.get('name');
+            const room = data.get('room');
+            const size = data.get('size');
+            const guests = parseInt(data.get('guests') || '1', 10);
+            const checkin = data.get('checkin');
+            const checkout = data.get('checkout');
+
+            // validations
+            if (!room) { alert('გთხოვთ აირჩიოთ ოთახის ტიპი.'); return; }
+            if (!size) { alert('გთხოვთ აირჩიოთ ზომა (ხელმისაწვდომი ვარიანტებიდან).'); return; }
+            const cap = capacityMap[size] || 10;
+            if (guests > cap) { alert('არჩეული ზომა ვერ იტევს ამდენ სტუმარს. გთხოვთ აირჩიოთ დიდი ზომა.'); return; }
+
+            // calculate price and nights
+            const pricePerNight = priceMap[size] || 0;
+            const nights = computeNights();
+            const total = pricePerNight * nights;
+
+            message.style.display = 'block';
+            message.innerHTML = `<strong>გმადლობთ, ${name}!</strong><br>თქვენი მოთხოვნა (${room} — ${size}) მიღებულია: ${checkin} — ${checkout}. <br>სტუმრები: ${guests}. ღამეების რაოდენობა: ${nights}. <br>ფასი ერთ ღამეზე: ${pricePerNight} ₾. <strong>სულ გასასდებელი: ${total} ₾</strong>.<br>ჩვენ დაგიკავშირდებით დეტალებისთვის.`;
+
+            form.reset();
+            sizeSelect.disabled = true;
+            manualNights = false;
+            updatePrice();
+
+            // save to localStorage (include price and nights)
+            const reservations = JSON.parse(localStorage.getItem('reservations') || '[]');
+            reservations.push({name, room, size, guests, checkin, checkout, nights, pricePerNight, total, ts: new Date().toISOString()});
+            localStorage.setItem('reservations', JSON.stringify(reservations));
+        });
+
+        // Toggle menu
+        const toggleMenu = document.getElementById('toggleMenu');
+        const navList = document.getElementById('nav-list');
+        toggleMenu.addEventListener('click', function() { navList.classList.toggle('active'); });
+    </script>
+</body>
+</html>

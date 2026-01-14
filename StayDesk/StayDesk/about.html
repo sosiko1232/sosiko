@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StayDesk — საიტის შესახებ</title>
+  <link rel="stylesheet" href="css/looking.css">
+  <link rel="icon" type="image/png" href="images/ChatGPT Image Jan 14, 2026, 06_25_00 PM.png"/>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html" class="logo-link"><img src="images/ChatGPT Image Jan 14, 2026, 06_25_00 PM.png" alt="StayDesk" class="logo"></a>
+      <div class="menu-icon" id="toggleMenu">&#9776</div>
+      <ul id="nav-list" class="nav-list">
+        <li><a href="index.html">მთავარი</a></li>
+        <li><a href="vloge.html">ვლოგი</a></li>
+        <li><a href="galeria.HTML">გალერია</a></li>
+        <li><a href="room.html">ოთახები</a></li>
+        <li><a href="reservation.html">რეზერვაცია</a></li>
+        <li><a href="contact.html">დახმარება</a></li>
+        <li><a href="about.html" class="active">ჩვენ შესახებ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero about-hero" aria-label="ჩვენ შესახებ">
+      <div class="hero-inner">
+        <h1>ჩვენ შესახებ <span class="brand">StayDesk</span></h1>
+        <p class="lead">ჩვენ გთავაზობთ მარტივ და უსაფრთხო გზას სასტუმროს დაჯავშნისთვის — გამჭვირვალე სერვისი და სწრაფი მხარდაჭერა.</p>
+        <div class="hero-actions">
+          <a href="reservation.html" class="hero-cta">დაჯავშნე ახლავე</a>
+          <a href="contact.html" class="hero-cta secondary">დაგვიკავშირდით</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section container">
+      <div class="about-intro">
+        <h2>ჩვენი მისია</h2>
+        <p>StayDesk არის პლატფორმა, რომელიც ასახავს საუკეთესო შეთავაზებებს, გამარტივებულ რეზერვაციას და მომხმარებლის მხარდაჭერას მთელი დასვენების პროცესის განმავლობაში.</p>
+      </div>
+
+      <div class="about-grid">
+        <article class="about-card">
+          <h3>სერვისები</h3>
+          <p>24/7 დახმარება, სწრაფი ვყიდვა და მოქნილი პირობები, რათა თქვენ გქონდეთ დაბალანსებული გამოცდილება.</p>
+        </article>
+
+        <article class="about-card">
+          <h3>როგორ მუშაობს</h3>
+          <p>აირჩიეთ სტატიები, ჩაწერეთ თარიღები და დაადასტურეთ — ჩვენი სისტემა და სერვისი მოსამზადებელია დანარჩენისთვის.</p>
+        </article>
+
+        <article class="about-card">
+          <h3>კონტაქტი</h3>
+          <p>დაგვიკავშირდით <a href="contact.html">დახმარების გვერდზე</a> ან მოგვწერეთ: info@staydesk.example</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 StayDesk. ყველა უფლება დაცულია.</p>
+  </footer>
+
+  <script>
+    const toggleMenu = document.getElementById('toggleMenu');
+    const navList = document.getElementById('nav-list');
+    toggleMenu.addEventListener('click', function() { navList.classList.toggle('active'); });
+  </script>
+</body>
+</html>

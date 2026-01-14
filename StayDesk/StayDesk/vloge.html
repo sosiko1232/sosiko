@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ვლოგი - StayDesk</title>
+    <link rel="stylesheet" href="css/looking.css">
+    <link rel="icon" type="image/png" href="images/ChatGPT Image Jan 14, 2026, 06_25_00 PM.png"/>
+</head>
+<body>
+
+
+        <header>
+            <nav> 
+      <a href="index.html" class="logo-link"><img src="images/ChatGPT Image Jan 14, 2026, 06_25_00 PM.png" alt="StayDesk" class="logo"></a>
+      <div class="menu-icon" id="toggleMenu">&#9776</div>
+      <ul id="nav-list" class="nav-list">
+        <li><a href="index.html">მთავარი</a></li>
+        <li><a href="vloge.html">ვლოგი</a></li>
+        <li><a href="galeria.HTML">გალერია</a></li>
+        <li><a href="room.html">ოთახები</a></li>
+        <li><a href="reservation.html">რეზერვაცია</a></li>
+        <li><a href="contact.html">დახმარება</a></li>
+        <li><a href="about.html" class="active">ჩვენ შესახებ</a></li>
+      </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section class="blog">
+                <h1>სასტუმროების ბლოგი</h1>
+                <div class="articles-container">
+                    
+                    <article class="article-card">
+                        <div class="article-image">
+                            <img src="images/cristal.jpg" alt="Article 1">
+                        </div>
+                        <div class="article-content">
+                            <div class="article-date">2025-12-06</div>
+                            <h2>Cristal</h2>
+                            <p class="article-excerpt">Cristal Hottel</p>
+                            <a href="vlogebi/vlogebi/Cristal.html" class="read-more">სრულად წაკითხვა →</a>
+                        </div>
+                    </article>
+
+                    
+                    <article class="article-card">
+                        <div class="article-image">
+                            <img src="images/orb.jpg" alt="Article 2">
+                        </div>
+                        <div class="article-content">
+                            <div class="article-date">2025-12-05</div>
+                            <h2>ORB</h2>
+                            <p class="article-excerpt">ORB Palace</p>
+                            <a href="vlogebi/vlogebi/ORB.HTML" class="read-more">სრულად წაკითხვა →</a>
+                        </div>
+                    </article>
+
+                    
+                    <article class="article-card">
+                        <div class="article-image">
+                            <img src="images/ambasadori.jpg" alt="Article 3">
+                        </div>
+                        <div class="article-content">
+                            <div class="article-date">2025-12-04</div>
+                            <h2>Ambasadori</h2>
+                            <p class="article-excerpt">Ambasadori Hotel</p>
+                            <a href="vlogebi/vlogebi/Ambasadori.HTML" class="read-more">სრულად წაკითხვა →</a>
+                        </div>
+                    </article>
+
+                    
+                    <article class="article-card">
+                        <div class="article-image">
+                            <img src="images/paragraph.jpg" alt="Article 4">
+                        </div>
+                        <div class="article-content">
+                            <div class="article-date">2025-12-03</div>
+                            <h2>Paragraph</h2>
+                            <p class="article-excerpt">Paragraph Resort</p>
+                            <a href="vlogebi/vlogebi/Paragraph.html" class="read-more">სრულად წაკითხვა →</a>
+                        </div>
+                    </article>
+
+                    
+                    <article class="article-card">
+                        <div class="article-image">
+                            <img src="images/redison.jpg" alt="Article 5">
+                        </div>
+                        <div class="article-content">
+                            <div class="article-date">2025-12-02</div>
+                            <h2>Redison</h2>
+                            <p class="article-excerpt">Redison Hotel</p>
+                            <a href="vlogebi/vlogebi/Redison.html" class="read-more">სრულად წაკითხვა →</a>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 StayDesk. ყველა უფლება დაცულია.</p>
+        </footer>
+     <script>
+           
+            const toggleMenu = document.getElementById('toggleMenu');
+            const navList = document.getElementById('nav-list');
+
+            toggleMenu.addEventListener('click', function() {
+                navList.classList.toggle('active');
+            });
+
+           
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    navList.classList.remove('active');
+                }
+            });
+        </script>
+</body>
+</html>
